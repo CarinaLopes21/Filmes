@@ -15,7 +15,33 @@ canvas {
   margin: 0;
   padding: 0;
 }
+/* Header / Título */
+#header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 20px;
+}
 
+#header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffffff 0%, #240356 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Se quiser uma linha decorativa em baixo do título */
+#header h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #e94560, #0f3460);
+  margin: 15px auto 0;
+  border-radius: 3px;
+}
 body {
   font-family: Arial, sans-serif;
   background: #1a1a2e;
@@ -29,6 +55,7 @@ body {
   grid-template-columns: 450px 1fr;
   gap: 24px;
   align-items: start;
+  height: 100vh; 
 }
 
 #workspace {
@@ -37,7 +64,12 @@ body {
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   position: sticky;
-  top: 20px;
+  top: 30px;
+  height: 100vh;           /* ← Isto cria o scroll */
+  overflow-y: auto;       /* ← Isto ativa o scroll */
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 #controls {
@@ -104,7 +136,8 @@ body {
 .film-card img {
   width: 100%;
   height: 280px;
-  object-fit: cover;
+  object-fit: contain;  /* MUDAR de 'cover' para 'contain' */
+  background-color: #0f3460;  /* Cor de fundo para as bordas que sobrarem */
   display: block;
 }
 
@@ -143,7 +176,68 @@ body {
     grid-template-columns: 1fr;
   }
   #workspace {
-    position: relative;
-    top: 0;
+    background: #16213e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 20px;
+    height: 90vh;           /* Altura fixa da viewport */
+    overflow-y: auto;       /* Scroll vertical */
+    overflow-x: hidden;     /* Esconder scroll horizontal */
+    display: flex;
+    flex-direction: column;
   }
+  
+  /* Garantir que o canvas-container também se comporta bem */
+  #canvas-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f3460;
+    min-height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;         /* Evitar que o canvas encolha */
+  }
+  
+  /* Os controls também não devem encolher */
+  #controls {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  
+  /* Estilizar a barra de scroll (para ficar bonito) */
+  #workspace::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  #workspace::-webkit-scrollbar-track {
+    background: #0f3460;
+    border-radius: 10px;
+  }
+  
+  #workspace::-webkit-scrollbar-thumb {
+    background: #e94560;
+    border-radius: 10px;
+  }
+  
+  #workspace::-webkit-scrollbar-thumb:hover {
+    background: #ff6b8a;
+  }
+}
+/* Para o texto de informação da imagem no topo */
+canvas + p {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
 }

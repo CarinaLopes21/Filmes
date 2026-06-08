@@ -5,8 +5,12 @@
     <title>Film Browser & Editor Dashboard</title>
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    
   </head>
   <body>
+    <div id="header">
+      <h1>Film Browser & Editor Dashboard</h1>
+    </div>
     <div id="dashboard-layout">
       <div id="workspace">
         <div id="controls">
@@ -17,14 +21,22 @@
             </select>
           </div>
           
-          <div class="control-group">
-            <label for="effectSelect">Post-Processing:</label>
-            <select id="effectSelect">
-              <option value="none">None (Original)</option>
-              <option value="threshold">Interactive Threshold</option>
-              <option value="glitch">Glitch Art (Mouse React)</option>
-            </select>
-          </div>
+            <div class="control-group">
+  <label for="effectSelect">Post-Processing:</label>
+  <select id="effectSelect">
+    <option value="none">None (Original)</option>
+    <option value="threshold">Threshold (B&W)</option>
+    <option value="glitch">Glitch Art</option>
+    <option value="original">Original Size</option>
+    <option value="pixelate">Pixelate (Retro)</option>
+    <option value="invert">Invert Colors</option>
+    <option value="sepia">Sepia (Vintage)</option>
+    <option value="vignette">Vignette</option>
+    <option value="edgeDetect">Edge Detect</option>
+    <option value="pixelSort">Pixel Sorting</option>
+    <option value="posterize">Posterize</option>
+  </select>
+</div>
 
           <div class="control-group" id="slider-container">
             <label id="slider-label" for="effectSlider">Intensity:</label>
@@ -38,6 +50,7 @@
 
       <div id="film-grid"></div>
     </div>
+
 
     <script src="sketch.js"></script>
   </body>
